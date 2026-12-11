@@ -1,17 +1,34 @@
-# live_up
+# Live Up
 
-A new Flutter project.
+Android fitness app that turns daily exercise into a levelling game. Pick your fitness level, get a challenge every day, complete it for XP, and keep your streak going.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Onboarding that places you in one of five fitness levels: Beginner, Intermediate, Advanced, Expert, Master
+- 100 challenges, 20 per level, across cardio, strength and flexibility
+- XP and 100 levels on a quadratic curve (`25 × N × (N − 1)` XP for level N), with higher rewards at higher fitness levels
+- Daily streaks that reset if you miss a day
+- Rank badge, XP bar and level-up dialog
+- Progress saved on the device, no account needed
 
-A few resources to get you started if this is your first Flutter project:
+## Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Flutter and Dart, Provider for state, SharedPreferences for storage. Android release build with R8.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run it
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Layout
+
+```
+lib/
+  data/        challenges and fitness level definitions
+  models/      user profile (XP and level maths) and challenge models
+  providers/   user state, streak and XP logic
+  screens/     onboarding, home, challenge, settings
+  widgets/     rank badge, XP bar
+```
