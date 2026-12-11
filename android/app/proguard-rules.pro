@@ -16,3 +16,6 @@
 -keepclassmembers class * {
     native <methods>;
 }
+
+# Flutter references Play Core (deferred components) classes this app does not ship.
+-dontwarn com.google.android.play.core.**
